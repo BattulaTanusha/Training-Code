@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local environment settings and credentials
+.env
+.env.*
+!.env.example
+data/telemetry.jsonl
+
+.python-version
+
+# Frontend playground
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/.vite/
+.data/

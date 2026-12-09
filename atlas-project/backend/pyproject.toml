@@ -1,0 +1,53 @@
+[project]
+name = "atlas-project"
+version = "0.1.0"
+description = "Support ticket models and log triage utilities"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.162.0",
+    "httpx>=0.28.1",
+    "openai>=1.0.0,<3.0.0",
+    "PyJWT>=2.10.1",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0.4",
+    "uvicorn>=0.38.0",
+]
+
+[project.scripts]
+atlas = "atlas.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "atlas"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+    "types-pyyaml>=6.0.12.20261122",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra --cov=atlas --cov-report=term-missing --cov-fail-under=80"
+
+[tool.mypy]
+python_version = "3.13"
+files = ["src/atlas/models", "src/atlas/ingest"]
+strict = true
