@@ -227,6 +227,7 @@ __marimo__/
 .env.*
 !.env.example
 data/telemetry.jsonl
+backend/.chroma_day11_try3/
 
 .python-version
 
